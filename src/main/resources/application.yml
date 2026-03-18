@@ -1,1 +1,28 @@
-spring.application.name=module5_2_11
+server:
+  port: ${SERVER_PORT:8087}
+
+spring:
+  application:
+    name: task-service
+  docker:
+    compose:
+      # Avoid running the application inside Docker Compose when starting from IntelliJ.
+      # Start DB separately (or enable with SPRING_DOCKER_COMPOSE_ENABLED=true).
+      enabled: false
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/task_service}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY_LOCATION}
