@@ -1,6 +1,7 @@
 package org.qazcodenarxoz.module5_2_11.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.qazcodenarxoz.module5_2_11.controller.dto.StatusUpdateRequest;
 import org.qazcodenarxoz.module5_2_11.controller.dto.TaskCreateRequest;
 import org.qazcodenarxoz.module5_2_11.entity.Task;
@@ -9,17 +10,19 @@ import org.qazcodenarxoz.module5_2_11.repository.TaskRepository;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class TaskService {
 
     private final TaskRepository taskRepository;
 
     public Task create(TaskCreateRequest request, Jwt jwt) {
         String username = extractUsername(jwt);
-        extractUserId(jwt); // required claim, used for validation/logic
+        extractUserId(jwt);
 
         Task task = new Task();
         task.setTitle(request.title());
@@ -36,12 +39,12 @@ public class TaskService {
 
     public Task updateStatus(long id, StatusUpdateRequest request, Jwt jwt) {
         String username = extractUsername(jwt);
-        extractUserId(jwt); // required claim, used for validation/logic
+        extractUserId(jwt);
 
         Task task = getById(id);
         task.setStatus(request.status());
         task.setUpdatedBy(username);
-        task.setUpdatedAt(LocalDateTime.now());
+        task.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
         return taskRepository.save(task);
     }
 
@@ -61,11 +64,10 @@ public class TaskService {
         if (claim instanceof String s) {
             try {
                 return Long.parseLong(s);
-            } catch (NumberFormatException ignored) {
-                // fallthrough
+            } catch (NumberFormatException ex) {
+                log.warn("Invalid userId claim format: userId='{}'", s, ex);
             }
         }
         throw new InvalidTokenClaimsException("Missing/invalid userId claim");
     }
 }
-

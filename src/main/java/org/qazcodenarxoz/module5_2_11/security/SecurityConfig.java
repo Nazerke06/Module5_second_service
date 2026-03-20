@@ -48,17 +48,18 @@ public class SecurityConfig {
         byte[] pemBytes = publicKeyResource.getInputStream().readAllBytes();
         return NimbusJwtDecoder.withPublicKey(PemKeyUtils.readRsaPublicKey(pemBytes)).build();
     }
-
+// exp time
     @Bean
-    Converter<Jwt, ? extends AbstractAuthenticationToken> jwtAuthenticationConverter() {
+    Converter<Jwt, ? extends AbstractAuthenticationToken> jwtAuthenticationConverter(
+            @Value("${app.security.jwt.role-prefix:ROLE_}") String rolePrefix
+    ) {
         return jwt -> {
             Collection<GrantedAuthority> authorities = new ArrayList<>();
             String role = jwt.getClaimAsString("role");
             if (role != null && !role.isBlank()) {
-                authorities.add(new SimpleGrantedAuthority("ROLE_" + role.trim()));
+                authorities.add(new SimpleGrantedAuthority(rolePrefix + role.trim()));
             }
             return new JwtAuthenticationToken(jwt, authorities, Objects.requireNonNullElse(jwt.getSubject(), "unknown"));
         };
     }
 }
-

@@ -3,7 +3,7 @@ package org.qazcodenarxoz.module5_2_11.controller.dto;
 import org.qazcodenarxoz.module5_2_11.entity.Task;
 import org.qazcodenarxoz.module5_2_11.enums.Status;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 public record TaskResponse(
         Long id,
@@ -12,7 +12,7 @@ public record TaskResponse(
         Status status,
         String createdBy,
         String updatedBy,
-        LocalDateTime updatedAt
+        OffsetDateTime updatedAt
 ) {
     public static TaskResponse from(Task task) {
         return new TaskResponse(
@@ -26,4 +26,3 @@ public record TaskResponse(
         );
     }
 }
-

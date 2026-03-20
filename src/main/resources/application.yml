@@ -6,8 +6,6 @@ spring:
     name: task-service
   docker:
     compose:
-      # Avoid running the application inside Docker Compose when starting from IntelliJ.
-      # Start DB separately (or enable with SPRING_DOCKER_COMPOSE_ENABLED=true).
       enabled: false
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/task_service}
@@ -26,3 +24,8 @@ spring:
       resourceserver:
         jwt:
           public-key-location: ${JWT_PUBLIC_KEY_LOCATION}
+
+app:
+  security:
+    jwt:
+      role-prefix: "ROLE_"

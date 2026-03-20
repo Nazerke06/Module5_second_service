@@ -1,5 +1,8 @@
 package org.qazcodenarxoz.module5_2_11.security;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.ByteArrayInputStream;
 import java.security.KeyFactory;
 import java.security.PublicKey;
@@ -9,10 +12,9 @@ import java.security.interfaces.RSAPublicKey;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
 
-final class PemKeyUtils {
-    private PemKeyUtils() {
-    }
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+final class PemKeyUtils {
     static RSAPublicKey readRsaPublicKey(byte[] pemBytes) {
         String pem = new String(pemBytes);
 
